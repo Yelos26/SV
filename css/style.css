@@ -1,0 +1,263 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    transition: background 0.5s ease;
+    padding: 10px;
+}
+
+/* Contenedor principal */
+.container, .pagina-no, .pagina-si, .bloqueo-contenido {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 100%;
+    backdrop-filter: blur(5px);
+    position: relative;
+    z-index: 1;
+}
+
+/* Imagen principal */
+.main-image {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+/* Contenedor de botones */
+.buttons {
+    position: relative;
+    min-height: 80px;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Estilos base de botones */
+.btn {
+    padding: 15px 30px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    min-width: 120px;
+    touch-action: manipulation;
+    position: absolute;
+    z-index: 10;
+}
+
+/* Botón SÍ - SIEMPRE FIJO EN LA IZQUIERDA */
+.btn-si {
+    background: #4CAF50;
+    color: white;
+    left: 0px;
+    top: 0px;
+    z-index: 5; /* Menor z-index para que el NO pase por encima */
+}
+
+.btn-si:active {
+    transform: scale(0.95);
+}
+
+/* Botón NO - SE MUEVE POR TODA LA PANTALLA */
+.btn-no {
+    background: #f44336;
+    color: white;
+    z-index: 10; /* Mayor z-index para que siempre sea clickeable */
+    cursor: pointer;
+    transition: left 0.3s ease, top 0.3s ease, transform 0.2s ease; /* Animación suave al moverse */
+}
+
+.btn-no:active {
+    transform: scale(0.95);
+}
+
+/* Contador de clics */
+.contador-clics {
+    margin-top: 70px;
+    font-size: 1.2rem;
+    color: #f44336;
+    font-weight: bold;
+    text-align: center;
+    animation: parpadeo 1s infinite;
+}
+
+@keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Página NO */
+.pagina-no {
+    text-align: center;
+}
+
+.pagina-no img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+.pagina-no h2 {
+    color: #666;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.contador-mensaje {
+    color: #f44336;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#contador {
+    font-size: 2rem;
+    color: #ff6b6b;
+    display: inline-block;
+    min-width: 40px;
+}
+
+/* Página SÍ */
+.pagina-si {
+    animation: latido 1.5s ease-in-out infinite;
+    border: 3px solid #4CAF50;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.pagina-si img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    border: 3px solid #4CAF50;
+}
+
+.pagina-si h1 {
+    color: #4CAF50;
+    font-size: 1.8rem;
+    margin: 1rem 0;
+}
+
+.mensaje-permanente {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+/* Pantalla de bloqueo */
+.pantalla-bloqueo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.98);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.5s ease;
+    padding: 10px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.bloqueo-contenido {
+    background: white;
+    max-width: 350px;
+}
+
+.bloqueo-contenido img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    filter: grayscale(100%);
+    opacity: 0.8;
+}
+
+.bloqueo-contenido h2 {
+    color: #f44336;
+    font-size: 1.8rem;
+    margin: 0.5rem 0;
+}
+
+.bloqueo-contenido p {
+    color: #666;
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+}
+
+.bloqueo-mensaje {
+    color: #999 !important;
+    font-size: 0.9rem !important;
+    font-style: italic;
+}
+
+/* Clase para ocultar elementos */
+.oculto {
+    display: none !important;
+}
+
+/* Prevenir interacción cuando está bloqueado */
+body.bloqueado {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+/* Media queries para móviles pequeños */
+@media (max-width: 400px) {
+    .btn {
+        padding: 12px 20px;
+        min-width: 100px;
+        font-size: 1.1rem;
+    }
+    
+    .main-image {
+        width: 230px;
+        height: 230px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}

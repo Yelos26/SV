@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Página principal -->
+    <div id="pagina-principal" class="container">
+        <img src="img/gato.jpg" alt="Gato San Valentín" class="main-image">
+        <h1>Hola guapa, ¿Quieres ser mi San Valentín?</h1>
+        
+        <div class="buttons">
+            <button id="btn-si" class="btn btn-si">✔️ SÍ</button>
+            <button id="btn-no" class="btn btn-no">❌ NO</button>
+        </div>
+        <div id="contador-clics" class="contador-clics oculto"></div>
+    </div>
+
+    <!-- Página para cuando dice NO -->
+    <div id="pagina-no" class="pagina-no oculto">
+        <img src="img/gato_exp.jpg" alt="Gato expresivo">
+        <h2>Bueno, entonces no</h2>
+        <p class="contador-mensaje">Redirigiendo en <span id="contador">3</span> segundos...</p>
+    </div>
+
+    <!-- Página para cuando dice SÍ -->
+    <div id="pagina-si" class="pagina-si oculto">
+        <img src="img/gato_salto.gif" alt="Gato saltando feliz">
+        <h1>¡Gracias por aceptar!</h1>
+        <p>Te amo mucho mi amor</p>
+        <br>
+        <p>-Y</p>
+        <br>
+        <br>
+        <p>Un pequeño adelanto de algo:</p>
+        <a href="https://yelos26.github.io/Pagina-MY/">PARA MI PRINCESA</a>
+        <br>
+        <p class="mensaje-permanente">¡Este mensaje es para siempre!</p>
+    </div>
+
+    <!-- Pantalla de bloqueo (después del NO) -->
+    <div id="pantalla-bloqueo" class="pantalla-bloqueo oculto">
+        <div class="bloqueo-contenido">
+            <img src="img/gato_exp.jpg" alt="Gato bloqueado">
+            <h2>Acceso Bloqueado</h2>
+            <p>😯 ¿Has elegido NO?... 😭</p>
+            <p class="bloqueo-mensaje">Esta decisión es permanente</p>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
