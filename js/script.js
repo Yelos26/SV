@@ -5,7 +5,7 @@ function resetearBloqueo() {
 }
 
 // Llamarla cuando quieras resetear
-resetearBloqueo(); // Descomentar para limpiar
+//resetearBloqueo(); // Descomentar para limpiar
 
 // Elementos del DOM
 const paginaPrincipal = document.getElementById('pagina-principal');
@@ -243,4 +243,5 @@ document.addEventListener('keydown', (e) => {
             e.preventDefault();
         }
     }
+
 });
